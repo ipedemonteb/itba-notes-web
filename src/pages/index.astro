@@ -1,12 +1,10 @@
 ---
-// Temporary page to check the setup. Stage 3 replaces it with the home screen.
-import { DownloadIcon } from "lucide-react";
-
+// Temporary page to check that the notes are read and published. The home screen replaces it.
 import { ThemeToggle } from "@/components/theme-toggle";
-import { Button } from "@/components/ui/button";
 import BaseLayout from "@/layouts/base-layout.astro";
+import { getSubjects } from "@/lib/notes";
 
-const years = ["1", "2", "3", "4", "5", "e"];
+const subjects = await getSubjects();
 ---
 
 <BaseLayout title="ITBA Notes" noindex>
@@ -15,29 +13,28 @@ const years = ["1", "2", "3", "4", "5", "e"];
     <ThemeToggle client:load />
   </header>
   <main class="mx-auto flex max-w-(--note-width) flex-col gap-8 px-4 py-12">
-    <h1 class="font-display text-4xl font-semibold tracking-[-0.02em] sm:text-display-xl">
-      Programación Imperativa
-    </h1>
-    <p class="text-ui-lg">Se leen acá o se bajan en PDF.</p>
-    <p class="font-mono text-ui-code text-muted-foreground">72.31</p>
-    <div class="flex flex-wrap items-center gap-3">
-      <Button><DownloadIcon aria-hidden="true" />Descargar PDF</Button>
-      <Button variant="secondary">Ver unidades</Button>
-      <Button variant="ghost" size="sm"><DownloadIcon aria-hidden="true" />PDF</Button>
-      <Button disabled><DownloadIcon aria-hidden="true" />Sin PDF</Button>
-    </div>
-    <ul class="flex flex-col">
-      {
-        years.map((year) => (
-          <li data-year={year} class="flex h-12 items-stretch bg-year-tint">
-            <span class="grid w-11 place-items-center bg-year-strip font-display text-display-sm text-year-foreground">
-              {year.toUpperCase()}
+    {
+      subjects.map((subject) => (
+        <section data-year={subject.year}>
+          <h2 class="flex items-center gap-3 font-display text-display-sm">
+            <span class="grid size-7 shrink-0 place-items-center rounded-sm bg-year-strip text-year-foreground">
+              {subject.year.toUpperCase()}
             </span>
-            <span class="w-11 bg-year-gutter" />
-            <span class="w-3 bg-year" />
-          </li>
-        ))
-      }
-    </ul>
+            <span class="font-mono text-ui-code font-normal text-muted-foreground">{subject.code}</span>
+            {subject.name}
+          </h2>
+          <ul class="mt-3 flex flex-col gap-1 pl-10">
+            {subject.units.map((unit) => (
+              <li class="flex gap-3">
+                <span class="w-5 shrink-0 font-mono text-ui-code leading-(--text-ui--line-height) text-muted-foreground">
+                  {unit.number}
+                </span>
+                {unit.title}
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))
+    }
   </main>
 </BaseLayout>

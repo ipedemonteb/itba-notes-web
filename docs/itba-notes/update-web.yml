@@ -1,0 +1,17 @@
+# Goes in itba-notes, at .github/workflows/update-web.yml
+name: update web
+
+on:
+  push:
+    branches: [main]
+
+permissions: {}
+
+jobs:
+  notify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - run: gh workflow run deploy.yml --repo ipedemonteb/itba-notes-web --ref main
+        env:
+          GH_TOKEN: ${{ secrets.WEB_DEPLOY_TOKEN }}

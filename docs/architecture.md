@@ -9,9 +9,9 @@
 | Interfaz | shadcn sobre React y Tailwind 4 | React va solo donde hay interacción: buscador, paneles, vista previa y grafo. El apunte es HTML puro |
 | Contenido | En GitHub Actions se clona al compilar, en `.content/` | Un submódulo obligaría a hacer un commit acá por cada cambio en las notas |
 | Compilación | GitHub Actions | Necesita LaTeX y Chrome |
-| Hosting | Cloudflare Workers, archivos estáticos | El plan gratis permite 20.000 archivos de hasta 25 MB. Sobra |
+| Hosting | Cloudflare Workers, archivos estáticos, publicados con `cf` | El plan gratis permite 20.000 archivos de hasta 25 MB. Sobra. `cf` publica una carpeta ya compilada sin configuración aparte |
 | Buscador | Índice estático, con Pagefind como primera opción | No necesita servidor. Hay que comprobar que ignore tildes; si no, proponé otra |
-| PDF | Chrome automatizado, a partir del mismo HTML del apunte | Exportar a mano desde Obsidian se desactualiza |
+| PDF | Chrome automatizado en GitHub Actions, a partir del mismo HTML del apunte | Exportar a mano desde Obsidian se desactualiza. Desde el navegador de cada uno, Safari y Firefox no permiten encabezado ni número de página propios |
 
 ## Trabajar en la computadora
 
@@ -19,14 +19,28 @@ La variable `NOTES_DIR` apunta a la copia local de `itba-notes`. Si no está, se
 
 ## De un push al sitio
 
-1. Push a `main` en `itba-notes`.
-2. Un workflow de ese repo avisa a este con `repository_dispatch`.
-3. Este repo clona las notas, solo el último commit.
-4. Genera datos, imágenes, gráficos y PDF. Lo que no cambió sale de la caché.
-5. Astro arma las páginas y el índice de búsqueda.
-6. Se despliega. Si algo falla, queda publicada la versión anterior.
+`itba-notes` en GitHub es la fuente de verdad: el sitio muestra solo lo que está pusheado.
 
-El paso 2 necesita un archivo de workflow en `itba-notes` y un token con permiso sobre este repo. Es lo único que se toca del otro lado, y lo hace Ignacio.
+1. Push a `main` en `itba-notes`.
+2. Un workflow de ese repo inicia `deploy.yml` en este.
+3. Este repo baja las notas, solo el último commit (`pnpm fetch-notes`).
+4. Genera datos, imágenes, gráficos y PDF. Lo que no cambió sale de la caché.
+5. Astro arma todas las páginas y el índice de búsqueda. No se rehacen páginas sueltas: un cambio en una nota también toca la portada, los links, el buscador y el grafo.
+6. `cf deploy` publica en Cloudflare. Si algo falla, queda la versión anterior.
+
+`deploy.yml` corre también con cada push a `main` de este repo y una vez por día, por si falla el aviso. GitHub apaga ese chequeo diario tras 60 días sin actividad en este repo; se vuelve a activar desde la pestaña Actions. En los PR compila y prueba, pero no publica.
+
+### Configuración, una sola vez
+
+La hace Ignacio. Ningún valor va en el repo.
+
+| Secreto | Repo | Qué es |
+| --- | --- | --- |
+| `CLOUDFLARE_API_TOKEN` | `itba-notes-web` | Token de Cloudflare con la plantilla "Edit Cloudflare Workers", limitado a la cuenta |
+| `CLOUDFLARE_ACCOUNT_ID` | `itba-notes-web` | ID de la cuenta |
+| `WEB_DEPLOY_TOKEN` | `itba-notes` | Token de GitHub "fine-grained", solo para `itba-notes-web` y solo con permiso "Actions: Read and write". No puede modificar código. Cuando vence, hay que renovarlo |
+
+El workflow de `itba-notes` es `docs/itba-notes/update-web.yml`. Se copia a `.github/workflows/` de ese repo. Es lo único que se toca del otro lado, y lo hace Ignacio.
 
 ## Datos intermedios
 
@@ -57,7 +71,11 @@ En español, porque las ve el usuario. Propuesta, a confirmar en la etapa 2:
 ## PDF
 
 - A4, 11 pt, interlineado 1,7 y el nombre de la nota centrado, como la exportación actual. Márgenes laterales de 25,4 mm.
-- Número de página abajo a la derecha. Sin el logo del ITBA: el sitio no es oficial.
+- **Encabezado en todas las páginas:** "Materia - Nota" a la izquierda, por ejemplo "Redes - 04. BGP", con una línea abajo. Sale solo de la materia y la nota; no se edita al bajar.
+- **Pie:** número de página a la derecha, en 11 pt.
+- **Sin el logo del ITBA**, aunque la exportación de Obsidian lo lleve: el sitio no es oficial.
+- Las medidas salen de los plugins `better-export-pdf` y `export-pdf-fields` de `itba-notes`: márgenes de 27 mm arriba y 20 mm abajo; texto del encabezado en 8,5 pt, a 13,4 mm del borde; línea de 0,75 pt en `#666`, a 21 mm.
+- Cuando cambia una nota se rehace solo su PDF. Si cambia el formato, se rehacen todos.
 - Siempre en tema claro. Las filas de tabla no se cortan entre páginas, y ningún título queda solo al final de una.
 
 ## Fallas que cortan la compilación

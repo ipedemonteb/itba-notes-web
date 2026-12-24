@@ -2,7 +2,9 @@
 
 Una por vez, cada una en su rama y su PR. Se publica desde la primera, así cada avance se ve en una dirección real.
 
-**Estado: etapa 1, en curso.** Está lista la base del proyecto. Faltan el despliegue y las cuatro pruebas.
+**Estado: etapa 1, en curso.** Están la base, la lectura de materias y unidades, y los workflows. Falta conectar Cloudflare e `itba-notes`.
+
+**Orden acordado el 24 de diciembre de 2026:** primero la actualización automática (adelantada de la etapa 7), después el inicio y la materia, y después el apunte. Las pruebas de TikZ, Mermaid y fórmulas entran con el apunte; la de PDF, con la etapa 5.
 
 ## 1. Base y pruebas de riesgo
 
@@ -38,6 +40,8 @@ Una por vez, cada una en su rama y su PR. Se publica desde la primera, así cada
 ## 5. PDF
 
 - Un PDF por nota y el botón en el apunte, en la portada de la materia y en celular.
+- Encabezado y pie como en `docs/architecture.md`, sin el logo del ITBA.
+- Se rehacen solo los PDF de las notas que cambiaron.
 
 **Termina cuando:** están los PDF de todas las notas con contenido, y el de "02. Datos" tiene la misma cantidad de páginas que el exportado de Obsidian (8) o se explica la diferencia.
 
@@ -49,7 +53,7 @@ Una por vez, cada una en su rama y su PR. Se publica desde la primera, así cada
 
 ## 7. Actualización automática y cierre
 
-- Aviso desde `itba-notes` en cada push, con caché.
+- Caché de lo que no cambió. El aviso desde `itba-notes` ya se hizo en la etapa 1.
 - Página de error, imagen para compartir links, mapa del sitio y redirecciones.
 - Revisión de accesibilidad y velocidad.
 

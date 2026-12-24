@@ -14,7 +14,7 @@ Relevado sobre la copia local de `itba-notes` el 24 de diciembre de 2026. Los n�
 06. Electivas/
 ```
 
-- 23 materias y 236 notas: 230 unidades y 6 notas sueltas (cuatro `Resumen`, `Cheatsheet` y `Clase De Consultas`). Aparte, 23 notas índice.
+- 23 materias y 236 notas: 230 unidades y 6 notas sueltas (cuatro `Resumen`, `Cheatsheet` y `Clase De Consultas`). Aparte, 23 notas índice. En GitHub hay 223: las 13 de Ingeniería de Software I todavía no están pusheadas.
 - Redes tiene además una carpeta `Práctica`, que va como segunda lista de unidades.
 - La nota índice es la que tiene `Código` en el frontmatter. Las 23 tienen los mismos campos: Código, Nombre, Cursada, Créditos y Docentes.
 - El nombre corto de la materia (PI, SO, Redes) es el nombre del archivo índice. El largo sale del campo `Nombre`, no de la carpeta: en Ingeniería de Software II no coinciden.
