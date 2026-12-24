@@ -45,10 +45,14 @@ Hace falta Node 24 (`nvm use`) y pnpm (`corepack enable pnpm`).
 | Comando | Qué hace |
 | --- | --- |
 | `pnpm install` | Instala las dependencias |
+| `pnpm fetch-notes` | Baja o actualiza las notas de GitHub en `.content/`. Hace falta antes de compilar |
 | `pnpm dev` | Abre el sitio en `localhost:4321` y lo actualiza al guardar |
 | `pnpm check` | Revisa los tipos |
 | `pnpm build` | Revisa los tipos y compila en `dist/` |
 | `pnpm preview` | Muestra lo compilado |
+| `pnpm test` | Corre las pruebas |
+
+Para usar tu copia local de las notas: `NOTES_DIR=<carpeta> pnpm dev`.
 
 ## shadcn
 
