@@ -40,4 +40,22 @@ Sitio estático que publica los apuntes de Obsidian del repo `ipedemonteb/itba-n
 
 ## Comandos
 
-Se completan en la etapa 1.
+Hace falta Node 24 (`nvm use`) y pnpm (`corepack enable pnpm`).
+
+| Comando | Qué hace |
+| --- | --- |
+| `pnpm install` | Instala las dependencias |
+| `pnpm dev` | Abre el sitio en `localhost:4321` y lo actualiza al guardar |
+| `pnpm check` | Revisa los tipos |
+| `pnpm build` | Revisa los tipos y compila en `dist/` |
+| `pnpm preview` | Muestra lo compilado |
+
+## shadcn
+
+- Se agrega un componente cuando se usa: `pnpm dlx shadcn@latest add <nombre>`. Después, ajustalo a su ficha en `prototype/components/`.
+- **`cn` se importa de `@/lib/utils`, no de `"cn"`**, que es lo que escribe el comando. El nuestro conoce los tamaños de letra del diseño; el otro los confunde con colores y borra clases.
+- Los colores están en `src/styles/tokens.css`, copiados de `prototype/tokens.json`. Las clases salen de `src/styles/global.css`.
+
+## Skills
+
+Están en `.claude/skills/`, con su versión en `skills-lock.json`: `shadcn`, `vercel-react-best-practices` y `web-design-guidelines`. Si una contradice a `prototype/` o a este archivo, ganan estos. Por ejemplo, los títulos van en minúscula aunque la guía de Vercel pida mayúsculas.

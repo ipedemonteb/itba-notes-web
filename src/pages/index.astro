@@ -1,0 +1,43 @@
+---
+// Temporary page to check the setup. Stage 3 replaces it with the home screen.
+import { DownloadIcon } from "lucide-react";
+
+import { ThemeToggle } from "@/components/theme-toggle";
+import { Button } from "@/components/ui/button";
+import BaseLayout from "@/layouts/base-layout.astro";
+
+const years = ["1", "2", "3", "4", "5", "e"];
+---
+
+<BaseLayout title="ITBA Notes" noindex>
+  <header class="flex h-14 items-center justify-between border-b px-5">
+    <span class="font-display text-xl font-bold tracking-[-0.01em]">ITBA Notes</span>
+    <ThemeToggle client:load />
+  </header>
+  <main class="mx-auto flex max-w-(--note-width) flex-col gap-8 px-4 py-12">
+    <h1 class="font-display text-4xl font-semibold tracking-[-0.02em] sm:text-display-xl">
+      Programación Imperativa
+    </h1>
+    <p class="text-ui-lg">Se leen acá o se bajan en PDF.</p>
+    <p class="font-mono text-ui-code text-muted-foreground">72.31</p>
+    <div class="flex flex-wrap items-center gap-3">
+      <Button><DownloadIcon aria-hidden="true" />Descargar PDF</Button>
+      <Button variant="secondary">Ver unidades</Button>
+      <Button variant="ghost" size="sm"><DownloadIcon aria-hidden="true" />PDF</Button>
+      <Button disabled><DownloadIcon aria-hidden="true" />Sin PDF</Button>
+    </div>
+    <ul class="flex flex-col">
+      {
+        years.map((year) => (
+          <li data-year={year} class="flex h-12 items-stretch bg-year-tint">
+            <span class="grid w-11 place-items-center bg-year-strip font-display text-display-sm text-year-foreground">
+              {year.toUpperCase()}
+            </span>
+            <span class="w-11 bg-year-gutter" />
+            <span class="w-3 bg-year" />
+          </li>
+        ))
+      }
+    </ul>
+  </main>
+</BaseLayout>

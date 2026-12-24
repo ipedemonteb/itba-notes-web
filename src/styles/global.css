@@ -1,0 +1,145 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+@import "./tokens.css";
+
+@custom-variant dark (&:is(.dark *));
+
+@font-face {
+  font-family: "Familjen Grotesk";
+  src: url("../assets/fonts/FamiljenGrotesk.woff2") format("woff2");
+  font-weight: 400 700;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Inter";
+  src: url("../assets/fonts/Inter.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "DejaVu Sans Mono";
+  src: url("../assets/fonts/DejaVuSansMono.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+
+/* Fixed values: utilities and variables share the name. */
+@theme static {
+  --font-display: "Familjen Grotesk", "Inter", system-ui, sans-serif;
+  --font-sans: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", system-ui, sans-serif;
+  --font-mono: Menlo, "DejaVu Sans Mono", ui-monospace, Consolas, monospace;
+
+  --text-display-xl: 56px;
+  --text-display-xl--line-height: 1.0;
+  --text-display-xl--font-weight: 600;
+  --text-display-xl--letter-spacing: -0.02em;
+  --text-display-numeral: 88px;
+  --text-display-numeral--line-height: 1.0;
+  --text-display-numeral--font-weight: 600;
+  --text-display-numeral--letter-spacing: -0.03em;
+  --text-display-md: 26px;
+  --text-display-md--line-height: 1.15;
+  --text-display-md--font-weight: 600;
+  --text-display-md--letter-spacing: -0.01em;
+  --text-display-sm: 19px;
+  --text-display-sm--line-height: 1.25;
+  --text-display-sm--font-weight: 600;
+  --text-ui-lg: 17px;
+  --text-ui-lg--line-height: 1.5;
+  --text-ui: 15px;
+  --text-ui--line-height: 1.45;
+  --text-ui-sm: 13px;
+  --text-ui-sm--line-height: 1.45;
+  --text-ui-code: 13px;
+  --text-ui-code--line-height: 1.45;
+
+  --radius-sm: 5px;
+  --radius-code: 6px;
+  --radius-table: 8px;
+  --radius-callout: 12px;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-gutter: var(--gutter);
+  --color-gutter-foreground: var(--gutter-foreground);
+  --color-overlay: var(--overlay);
+  --color-year: var(--y);
+  --color-year-strip: var(--ys);
+  --color-year-tint: var(--yt);
+  --color-year-gutter: var(--yg);
+  --color-year-foreground: var(--year-foreground);
+  --radius-md: var(--radius);
+  --radius-lg: var(--radius);
+  --radius-xl: var(--radius-callout);
+}
+
+[data-year="1"] {
+  --y: var(--year-1);
+  --ys: var(--year-1-strip);
+  --yt: var(--year-1-tint);
+  --yg: var(--year-1-gutter);
+}
+[data-year="2"] {
+  --y: var(--year-2);
+  --ys: var(--year-2-strip);
+  --yt: var(--year-2-tint);
+  --yg: var(--year-2-gutter);
+}
+[data-year="3"] {
+  --y: var(--year-3);
+  --ys: var(--year-3-strip);
+  --yt: var(--year-3-tint);
+  --yg: var(--year-3-gutter);
+}
+[data-year="4"] {
+  --y: var(--year-4);
+  --ys: var(--year-4-strip);
+  --yt: var(--year-4-tint);
+  --yg: var(--year-4-gutter);
+}
+[data-year="5"] {
+  --y: var(--year-5);
+  --ys: var(--year-5-strip);
+  --yt: var(--year-5-tint);
+  --yg: var(--year-5-gutter);
+}
+[data-year="e"] {
+  --y: var(--year-e);
+  --ys: var(--year-e-strip);
+  --yt: var(--year-e-tint);
+  --yg: var(--year-e-gutter);
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background font-sans text-ui text-foreground antialiased;
+  }
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+}

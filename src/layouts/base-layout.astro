@@ -1,0 +1,40 @@
+---
+import displayFont from "@/assets/fonts/FamiljenGrotesk.woff2?url";
+import { THEME_STORAGE_KEY } from "@/lib/theme";
+import "@/styles/global.css";
+
+interface Props {
+  title: string;
+  noindex?: boolean;
+}
+
+const { title, noindex = false } = Astro.props;
+---
+
+<!doctype html>
+<html lang="es-AR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    {noindex && <meta name="robots" content="noindex" />}
+    <link rel="preload" href={displayFont} as="font" type="font/woff2" crossorigin />
+    <!-- Runs before the first paint so the page never flashes the wrong theme. -->
+    <script is:inline define:vars={{ key: THEME_STORAGE_KEY }}>
+      const media = matchMedia("(prefers-color-scheme: dark)");
+      const apply = () => {
+        let saved = null;
+        try {
+          saved = localStorage.getItem(key);
+        } catch {}
+        const dark = saved ? saved === "dark" : media.matches;
+        document.documentElement.classList.toggle("dark", dark);
+      };
+      apply();
+      media.addEventListener("change", apply);
+    </script>
+  </head>
+  <body>
+    <slot />
+  </body>
+</html>
