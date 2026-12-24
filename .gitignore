@@ -1,0 +1,31 @@
+# dependencies
+node_modules/
+
+# build output
+dist/
+.astro/
+.wrangler/
+
+# notes cloned at build time and generated assets
+.content/
+.cache/
+
+# secrets and local settings
+.env
+.env.*
+!.env.example
+.dev.vars
+.dev.vars.*
+!.dev.vars.example
+.claude/settings.local.json
+
+# logs
+*.log
+
+# test output
+coverage/
+
+# system and editor
+.DS_Store
+.idea/
+.vscode/
