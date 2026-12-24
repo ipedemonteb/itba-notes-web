@@ -2,7 +2,7 @@
 
 Una por vez, cada una en su rama y su PR. Se publica desde la primera, así cada avance se ve en una dirección real.
 
-**Estado: etapa 1, sin empezar.**
+**Estado: etapa 1, en curso.** Está lista la base del proyecto. Faltan el despliegue y las cuatro pruebas.
 
 ## 1. Base y pruebas de riesgo
 
